@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nagisumi Downloads</string>
+    <string name="downloads_title">Downloads</string>
+    <string name="destination_hint">Files are saved to the phone’s Downloads folder.</string>
+    <string name="link_label">Paste an HTTPS link</string>
+    <string name="download_action">Download</string>
+    <string name="invalid_link">Enter one HTTPS link without a username or password.</string>
+    <string name="enqueue_failed">Couldn’t start the download. Check storage and try again.</string>
+    <string name="retry_failed">Couldn’t retry. Paste a fresh link if this one expired.</string>
+    <string name="cancel_failed">Download couldn’t be cancelled. It may have already finished.</string>
+    <string name="file_unavailable">This file couldn’t be opened.</string>
+    <string name="saved_file">Downloaded file</string>
+    <string name="queue_unavailable">Couldn’t read the download queue. Checking again…</string>
+    <string name="queue_loading">Loading downloads…</string>
+    <string name="queue_empty">No downloads yet.</string>
+    <string name="cancel_prompt">Cancel this download?</string>
+    <string name="cancel_explainer">Cancelling removes the file from this transfer if it finishes at the same time.</string>
+    <string name="cancel_download">Cancel download</string>
+    <string name="keep_download">Keep downloading</string>
+    <string name="retry_download">Retry</string>
+    <string name="open_file">Open</string>
+    <string name="share_file">Share</string>
+    <string name="out_of_space">Not enough storage</string>
+    <string name="name_conflict">File name is already in use</string>
+    <string name="redirect_failed">Too many redirects</string>
+    <string name="status_failed">Download failed</string>
+    <string name="status_done">Saved to Downloads</string>
+    <string name="status_running">Downloading</string>
+    <string name="waiting_for_network">Waiting for a connection</string>
+    <string name="waiting_for_wifi">Waiting for Wi-Fi</string>
+    <string name="status_paused">Waiting to continue</string>
+    <string name="status_queued">Queued</string>
+    <string name="download_progress">%1$s of %2$s</string>
+    <string name="about_downloads">About</string>
+    <string name="about_standalone">Standalone source preview</string>
+    <string name="about_credit">Based on Nagisumi by Pourya FA, https://github.com/PouryaFA81/Nagisumi-v2</string>
+    <string name="about_license">GNU General Public License, version 3 or later. Full notices are included with the source and app.</string>
+</resources>
