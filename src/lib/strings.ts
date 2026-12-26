@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Based on Nagisumi by Pourya FA (https://github.com/PouryaFA81/Nagisumi-v2)
+
+export const STRINGS = {
+  appName: 'Nagisumi Downloads',
+  downloadsTitle: 'Downloads',
+  destinationHint: 'Files are saved to your Downloads folder.',
+  linkLabel: 'Paste an HTTPS link',
+  batchLabel: 'Paste HTTPS links (one per line)',
+  linkPlaceholder: 'https://example.com/archive.tar.gz',
+  downloadAction: 'Download',
+  newDownload: 'New download',
+  inspectLink: 'Inspect link',
+  invalidLink: 'Enter one HTTPS link without a username or password.',
+  invalidChecksum: 'Expected SHA-256 must be 64 hexadecimal characters.',
+  enqueueFailed: 'Couldn’t start the download. Check the link and try again.',
+  retryFailed: 'Couldn’t retry. Paste a fresh link if this one expired.',
+  cancelFailed: 'Download couldn’t be cancelled. It may have already finished.',
+  pauseFailed: 'Couldn’t pause this download.',
+  resumeFailed: 'Couldn’t resume this download.',
+  fileUnavailable: 'This file couldn’t be opened.',
+  savedFile: 'Downloaded file',
+  queueUnavailable: 'Couldn’t read the download queue. Checking again…',
+  queueLoading: 'Loading downloads…',
+  queueEmpty: 'No downloads yet.',
+  cancelPrompt: 'Cancel this download?',
+  cancelExplainer:
+    'Cancelling removes the file from this transfer if it finishes at the same time.',
+  cancelDownload: 'Cancel download',
+  keepDownload: 'Keep downloading',
+  retryDownload: 'Retry',
+  pauseDownload: 'Pause',
+  resumeDownload: 'Resume',
+  startNow: 'Start now',
+  openFile: 'Open',
+  saveFile: 'Save',
+  shareFile: 'Share',
+  aboutDownloads: 'About',
+  settings: 'Settings',
+  aboutStandalone: 'Standalone web preview',
+  aboutCredit:
+    'Based on Nagisumi by Pourya FA, https://github.com/PouryaFA81/Nagisumi-v2',
+  aboutLicense:
+    'GNU General Public License, version 3 or later. Full notices are included with the source and app.',
+  ok: 'OK',
+  close: 'Close',
+} as const;

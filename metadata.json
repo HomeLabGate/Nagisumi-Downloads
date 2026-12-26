@@ -1,0 +1,5 @@
+{
+  "name": "Nagisumi Downloads",
+  "description": "A standalone HTTPS download manager from the Nagisumi family. Paste or share one HTTPS link, confirm before starting, track progress, cancel, retry, and open or share completed files.",
+  "requestFramePermissions": []
+}

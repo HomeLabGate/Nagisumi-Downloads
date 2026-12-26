@@ -43,11 +43,14 @@ android {
 
 dependencies {
     implementation(project(":core:design"))
+    implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.lifecycle.runtime)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)
     implementation(libs.compose.material3)
+    implementation(libs.compose.icons.extended)
+    implementation(libs.haze)
     testImplementation(libs.junit)
 }

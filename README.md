@@ -1,3 +1,45 @@
+# EXPERIMENTAL REVIEW BRANCH — not release-ready
+
+This branch preserves the Google AI Studio export from
+`PouryaFA81/Nagisumi-Download-Manager` commit
+`b447daf70b0276e9b364679b9a178e052e6c005b` for code review only. The production
+DownloadManager-based app remains on main. Do not install this branch over the
+production application, deploy its preview web server, publish or merge as-is.
+The added Haze dependency repairs the missing native compilation classpath;
+the preview binds localhost and ignores local environment/build files. These
+changes are not an engine safety certification.
+
+## Release blockers and required tests
+
+- No migration of existing Android DownloadManager queues/history. Existing
+  downloads must keep completing and remain openable/shareable after upgrade.
+- Segment transfers currently accept HTTP 206 without matching Content-Range
+  and actual received byte counts; truncated ranges may publish preallocated
+  zero-filled bytes. Require exact range and validators, check all completed
+  segments and integrity before publishing; expected checksum mismatch must
+  not expose a file as successfully completed.
+- Pause/cancel/resume can race an old coroutine which still writes the same
+  staging file; wait for cancellation and isolate transfer generations. Check
+  process death, lost connectivity, full storage, restart, cancellation at
+  publication, collision-resistant filenames and persisted state consistency.
+- Scheduler only ticks while process lives; dataSync FGS startup and Android
+  timeouts must be handled. Test real Android background restrictions and
+  scheduled starts; do not promise reliable background execution until tested.
+- Network guard does DNS resolution before a second connection lookup (TOCTOU);
+  threat-model local/private targets and redirects, ensure actual connected
+  IPs are guarded, avoid credential or signed query logging and cookies.
+- Web preview is unauthenticated, accepts URL download requests and exposes
+  downloaded files and queue operations; localhost only, no homelab/public
+  deployment. Require authentication, ownership isolation, bounded storage,
+  safe request validation and no DNS rebinding before network use.
+- No native upgrade, actual transfer, signed release or runtime test was done.
+
+The compatible batch/search/category/sort/checksum subset belongs on main
+without replacing the Android framework queue, introducing new service
+permissions, or running the web server.
+
+---
+
 # Nagisumi Downloads
 
 A standalone Android download manager from the Nagisumi family. Paste or share one HTTPS link

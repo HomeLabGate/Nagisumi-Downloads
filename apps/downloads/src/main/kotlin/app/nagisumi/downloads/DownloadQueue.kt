@@ -2,86 +2,57 @@
 // Copyright (C) 2026 Pourya FA
 package app.nagisumi.downloads
 
-import android.app.DownloadManager
 import android.content.Context
 import android.net.Uri
-import android.os.Environment
-import java.util.UUID
+import kotlinx.coroutines.flow.StateFlow
 
-internal class DownloadItem(
-    val id: Long,
-    val fileName: String,
-    val status: Int,
-    val reason: Int,
-    val downloadedBytes: Long,
-    val totalBytes: Long,
-) {
-    val active: Boolean
-        get() = status == DownloadManager.STATUS_PENDING ||
-            status == DownloadManager.STATUS_RUNNING || status == DownloadManager.STATUS_PAUSED
-
-    val complete: Boolean get() = status == DownloadManager.STATUS_SUCCESSFUL
-    val failed: Boolean get() = status == DownloadManager.STATUS_FAILED
-}
-
+/**
+ * Facade over [DownloadEngine] exposing reactive queue state and transfer actions to UI components.
+ */
 internal class DownloadQueue(context: Context) {
-    private val manager = context.getSystemService(DownloadManager::class.java)
+    private val engine = DownloadEngine.getInstance(context)
 
-    /** The framework persists its own per-app rows, including across process death. */
-    fun items(): List<DownloadItem> = manager.query(DownloadManager.Query())?.use { cursor ->
-        val id = cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_ID)
-        val title = cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_TITLE)
-        val status = cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)
-        val reason = cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON)
-        val received = cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR)
-        val total = cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES)
-        buildList {
-            while (cursor.moveToNext()) {
-                add(DownloadItem(
-                    id = cursor.getLong(id),
-                    fileName = cursor.getString(title).orEmpty(),
-                    status = cursor.getInt(status),
-                    reason = cursor.getInt(reason),
-                    downloadedBytes = cursor.getLong(received),
-                    totalBytes = cursor.getLong(total),
-                ))
-            }
-        }.sortedByDescending { it.id }
-    }.orEmpty()
+    val snapshot: StateFlow<EngineSnapshot> get() = engine.snapshot
 
-    fun enqueue(link: DownloadLink): Boolean {
-        // Shared Downloads can contain any user's file. Never request an overwrite.
-        val filename = link.fileName(UUID.randomUUID().toString().take(12))
-        val request = DownloadManager.Request(Uri.parse(link.url))
-            .setTitle(filename)
-            .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, filename)
-            .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-        // Do not add headers, credentials, cookies or a Referer.
-        return manager.enqueue(request) >= 0L
-    }
+    suspend fun probe(link: DownloadLink): ProbeResult = engine.probe(link)
 
-    fun retry(id: Long): Boolean {
-        val link = manager.query(DownloadManager.Query().setFilterById(id))?.use { cursor ->
-            if (!cursor.moveToFirst()) return@use null
-            val status = cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
-            if (status != DownloadManager.STATUS_FAILED) return@use null
-            val url = cursor.getString(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_URI))
-            url?.let(DownloadLink::parse)
-        } ?: return false
-        if (!enqueue(link)) return false
-        // Failed entry only. Successful files deliberately have no delete action.
-        manager.remove(id)
-        return true
-    }
+    fun enqueue(
+        link: DownloadLink,
+        categoryOverride: DownloadCategory? = null,
+        requestedSegments: Int? = null,
+        expectedSha256: String? = null,
+        scheduledForEpochMs: Long? = null,
+        fileNameHint: String? = null,
+    ): DownloadEntry = engine.enqueue(
+        link = link,
+        categoryOverride = categoryOverride,
+        requestedSegments = requestedSegments,
+        expectedSha256 = expectedSha256,
+        scheduledForEpochMs = scheduledForEpochMs,
+        fileNameHint = fileNameHint,
+    )
 
-    fun cancel(id: Long): Boolean {
-        val item = items().firstOrNull { it.id == id && it.active } ?: return false
-        return manager.remove(item.id) == 1
-    }
+    fun enqueueBatch(
+        links: List<DownloadLink>,
+        categoryOverride: DownloadCategory? = null,
+        requestedSegments: Int? = null,
+        scheduledForEpochMs: Long? = null,
+    ): List<DownloadEntry> = engine.enqueueBatch(
+        links = links,
+        categoryOverride = categoryOverride,
+        requestedSegments = requestedSegments,
+        scheduledForEpochMs = scheduledForEpochMs,
+    )
 
-    fun completedFile(id: Long): Pair<Uri, String>? {
-        val uri = manager.getUriForDownloadedFile(id)?.takeIf { it.scheme == "content" }
-            ?: return null
-        return uri to (manager.getMimeTypeForDownloadedFile(id) ?: "application/octet-stream")
-    }
+    fun pause(id: Long): Boolean = engine.pause(id)
+    fun resume(id: Long): Boolean = engine.resume(id)
+    fun retry(id: Long): Boolean = engine.retry(id)
+    fun cancel(id: Long): Boolean = engine.cancel(id)
+    fun pauseAll(): Int = engine.pauseAll()
+    fun resumeAll(): Int = engine.resumeAll()
+    fun clearCompleted(): Int = engine.clearCompleted()
+    fun updateSettings(settings: ManagerSettings): ManagerSettings = engine.updateSettings(settings)
+    fun completedFile(id: Long): Pair<Uri, String>? = engine.completedFile(id)
+    suspend fun verifyChecksum(id: Long, expectedSha256: String?): DownloadEntry? =
+        engine.verifyChecksum(id, expectedSha256)
 }

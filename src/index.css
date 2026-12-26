@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --ng-bg: #000000;
+    --ng-surface: #0b0b0d;
+    --ng-surface-high: #141417;
+    --ng-text-primary: #f2f2f2;
+    --ng-text-secondary: #9a9a9e;
+    --ng-text-tertiary: #6e6e73;
+    --ng-accent: #e7e9ea;
+    --ng-on-accent: #000000;
+    --ng-danger: #ff453a;
+    --ng-success: #30d158;
+    --ng-warning: #ff9f0a;
+    --ng-divider: rgba(255, 255, 255, 0.09);
+  }
+
+  html,
+  body {
+    background-color: var(--ng-bg);
+    color: var(--ng-text-primary);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: 0.005em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Glisse-inspired optical Liquid Glass surfaces (zero runtime overhead) */
+.glisse-chrome {
+  background: linear-gradient(
+    180deg,
+    rgba(22, 22, 26, 0.88) 0%,
+    rgba(12, 12, 15, 0.92) 100%
+  );
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.glisse-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 28, 33, 0.72) 0%,
+    rgba(16, 16, 19, 0.86) 100%
+  );
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.glisse-card {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 24, 28, 0.92) 0%,
+    rgba(15, 15, 18, 0.96) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  transition:
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glisse-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.glisse-card-selected {
+  border-color: rgba(231, 233, 234, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 0 1px rgba(231, 233, 234, 0.14);
+}
+
+/* Cult UI tactile texture buttons */
+.glisse-btn-primary {
+  background: linear-gradient(180deg, #ffffff 0%, #dcdedf 100%);
+  color: #000000;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 140ms ease,
+    filter 140ms ease;
+}
+
+.glisse-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.glisse-btn-primary:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.glisse-btn-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition:
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.glisse-btn-glass:hover:not(:disabled) {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.glisse-btn-glass:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* Subtle OLED atmospheric top vignette (extremely restrained monochrome) */
+.ng-canvas-glow {
+  background-image: radial-gradient(
+    65% 40% at 50% 0%,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+@keyframes ng-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.ng-progress-indeterminate {
+  animation: ng-indeterminate 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes glisse-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.glisse-dialog-enter {
+  animation: glisse-dialog-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng-progress-indeterminate {
+    animation: none;
+    width: 100% !important;
+    transform: none !important;
+    opacity: 0.45;
+  }
+
+  .glisse-dialog-enter {
+    animation: none;
+  }
+}
