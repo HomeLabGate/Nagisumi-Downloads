@@ -46,6 +46,7 @@ class MainActivity : ComponentActivity() {
                     onRetry = { id -> changeQueue(R.string.retry_failed) { queue.retry(id) } },
                     onOpen = { showFile(it, share = false) },
                     onShare = { showFile(it, share = true) },
+                    onChecksum = { id -> withContext(Dispatchers.IO) { runCatching { queue.checksum(id) }.getOrNull() } },
                 )
             }
         }
@@ -85,15 +86,31 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun download() {
-        val link = DownloadLink.parse(input)
-        if (link == null) {
+        if (working) return
+        val links = DownloadLogic.parseBatch(input)
+        if (links == null) {
             notice = R.string.invalid_link
             return
         }
         val confirmedInput = input
-        changeQueue(R.string.enqueue_failed, onSuccess = {
-            if (input == confirmedInput) input = ""
-        }) { queue.enqueue(link) }
+        working = true
+        notice = null
+        lifecycleScope.launch {
+            try {
+                // Validate every line first. Keep successful system queue rows and only
+                // retain the unqueued remainder if one enqueue fails.
+                val queued = withContext(Dispatchers.IO) {
+                    links.takeWhile { link -> runCatching { queue.enqueue(link) }.getOrDefault(false) }.size
+                }
+                if (input == confirmedInput) input = links.drop(queued).joinToString("\n") { it.url }
+                if (queued < links.size) {
+                    notice = if (queued == 0) R.string.enqueue_failed else R.string.batch_partial
+                }
+                refresh()
+            } finally {
+                working = false
+            }
+        }
     }
 
     private fun changeQueue(

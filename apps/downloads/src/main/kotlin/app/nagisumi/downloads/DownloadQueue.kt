@@ -15,6 +15,7 @@ internal class DownloadItem(
     val reason: Int,
     val downloadedBytes: Long,
     val totalBytes: Long,
+    val mimeType: String? = null,
 ) {
     val active: Boolean
         get() = status == DownloadManager.STATUS_PENDING ||
@@ -24,7 +25,7 @@ internal class DownloadItem(
     val failed: Boolean get() = status == DownloadManager.STATUS_FAILED
 }
 
-internal class DownloadQueue(context: Context) {
+internal class DownloadQueue(private val context: Context) {
     private val manager = context.getSystemService(DownloadManager::class.java)
 
     /** The framework persists its own per-app rows, including across process death. */
@@ -35,6 +36,7 @@ internal class DownloadQueue(context: Context) {
         val reason = cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON)
         val received = cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR)
         val total = cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES)
+        val mime = cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_MEDIA_TYPE)
         buildList {
             while (cursor.moveToNext()) {
                 add(DownloadItem(
@@ -44,6 +46,7 @@ internal class DownloadQueue(context: Context) {
                     reason = cursor.getInt(reason),
                     downloadedBytes = cursor.getLong(received),
                     totalBytes = cursor.getLong(total),
+                    mimeType = cursor.getString(mime),
                 ))
             }
         }.sortedByDescending { it.id }
@@ -77,6 +80,11 @@ internal class DownloadQueue(context: Context) {
     fun cancel(id: Long): Boolean {
         val item = items().firstOrNull { it.id == id && it.active } ?: return false
         return manager.remove(item.id) == 1
+    }
+
+    fun checksum(id: Long): String? {
+        val uri = completedFile(id)?.first ?: return null
+        return context.contentResolver.openInputStream(uri)?.use(DownloadLogic::computeSha256)
     }
 
     fun completedFile(id: Long): Pair<Uri, String>? {

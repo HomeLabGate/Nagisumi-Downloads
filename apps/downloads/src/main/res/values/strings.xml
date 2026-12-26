@@ -3,9 +3,9 @@
     <string name="app_name">Nagisumi Downloads</string>
     <string name="downloads_title">Downloads</string>
     <string name="destination_hint">Files are saved to the phone’s Downloads folder.</string>
-    <string name="link_label">Paste an HTTPS link</string>
+    <string name="link_label">Paste HTTPS links</string>
     <string name="download_action">Download</string>
-    <string name="invalid_link">Enter one HTTPS link without a username or password.</string>
+    <string name="invalid_link">Enter 1–25 HTTPS links, one per line, without usernames or passwords.</string>
     <string name="enqueue_failed">Couldn’t start the download. Check storage and try again.</string>
     <string name="retry_failed">Couldn’t retry. Paste a fresh link if this one expired.</string>
     <string name="cancel_failed">Download couldn’t be cancelled. It may have already finished.</string>
@@ -36,4 +36,28 @@
     <string name="about_standalone">Standalone source preview</string>
     <string name="about_credit">Based on Nagisumi by Pourya FA, https://github.com/PouryaFA81/Nagisumi-v2</string>
     <string name="about_license">GNU General Public License, version 3 or later. Full notices are included with the source and app.</string>
+
+    <string name="batch_hint">One link per line, up to 25. A single copy of each link will be queued.</string>
+    <string name="batch_partial">Some links could not be queued. Remaining links are in the input.</string>
+    <string name="queue_empty_filtered">No matching downloads.</string>
+    <string name="search_placeholder">Filter by filename</string>
+    <string name="filter_all">All</string>
+    <string name="filter_active">Active</string>
+    <string name="filter_completed">Completed</string>
+    <string name="filter_failed">Failed</string>
+    <string name="category_all">All types</string>
+    <string name="category_documents">Documents</string>
+    <string name="category_archives">Archives</string>
+    <string name="category_media">Media</string>
+    <string name="category_programs">Programs</string>
+    <string name="category_other">Other</string>
+    <string name="sort_newest">Newest</string>
+    <string name="sort_name">Name</string>
+    <string name="sort_size">Size</string>
+    <string name="checksum_action">SHA-256</string>
+    <string name="checksum_loading">Calculating file checksum…</string>
+    <string name="checksum_expected">Expected SHA-256 (optional)</string>
+    <string name="invalid_checksum">Enter a valid 64-character SHA-256 hex digest.</string>
+    <string name="checksum_match">Checksum matches.</string>
+    <string name="checksum_mismatch">Checksum does not match.</string>
 </resources>

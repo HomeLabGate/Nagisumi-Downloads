@@ -1,14 +1,24 @@
 # Nagisumi Downloads
 
-A standalone Android download manager from the Nagisumi family. Paste or share one HTTPS link
-and confirm before anything starts. Android keeps the queue after the app closes and saves files
+A standalone Android download manager from the Nagisumi family. Paste HTTPS links or share a single HTTPS link and confirm before anything starts. Batch input accepts up to 25
+links, one per line; duplicate links in the batch are queued only once. Android keeps the queue after the app closes and saves files
 to the system **Downloads** folder. You can view progress, cancel, retry a failed transfer as a new
-file, and open or share completed files.
+file, and open or share completed files. Filter by filename, status, or file category, sort by
+newest, name, or size, and calculate a completed file’s SHA-256 locally for optional comparison.
 
 This is a **standalone source preview**. It does not depend on the Nagisumi launcher or browser.
 It does not import browser cookies or account credentials. Custom save locations, authenticated
 downloads, manual resume, and browser integration are not included. See the
 [device checklist](docs/design/DOWNLOADS_PREVIEW.md) for the remaining transfer tests.
+
+## AI Studio integration
+
+The reviewed batch input, category and status filtering, sorting, and local checksum features
+were adapted from the Google AI Studio export (source commit `b447daf`). The experimental
+custom Android engine and web proof of concept are retained on `review/ai-studio-engine`
+for further testing, not merged into this app. This branch retains Android DownloadManager
+so existing framework queue/history remains available; custom scheduling, manual pause/resume,
+segmented transfers, and speed limiting are still not shipped.
 
 ## Build
 
